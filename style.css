@@ -1,0 +1,581 @@
+/* General Styling */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+    --light-bg: #f8f9fa;
+    --dark-text: #343a40;
+    --light-text: #6c757d;
+    --border-color: #dee2e6;
+    --card-bg: #ffffff;
+    --shadow-sm: 0 .125rem .25rem rgba(0,0,0,.075);
+    --shadow-md: 0 .25rem .75rem rgba(0,0,0,.06);
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    margin: 0;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-md);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logout-btn {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #c82333; /* Darker red */
+}
+
+/* Main Layout */
+.main-container {
+    display: flex;
+    flex: 1;
+    padding: 20px;
+    gap: 20px;
+    max-width: 1400px; /* Limit width for large screens */
+    margin: 0 auto;
+    width: 100%;
+}
+
+.sidebar {
+    width: 280px;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+}
+
+.sidebar h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.ward-overview p {
+    margin: 8px 0;
+    font-size: 15px;
+    color: var(--light-text);
+}
+
+.ward-overview span {
+    font-weight: 600;
+    color: var(--dark-text);
+}
+
+.patient-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.patient-list li {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.patient-list li:last-child {
+    border-bottom: none;
+}
+
+.patient-list li:hover {
+    background-color: #f0f0f0;
+}
+
+.patient-list li.active {
+    background-color: #e6f2ff; /* Light blue */
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.patient-list li.status-critical {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+.patient-list li.status-warning {
+    color: var(--warning-color);
+}
+
+.alert-history ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 250px;
+    overflow-y: auto;
+    font-size: 13px;
+    background-color: var(--light-bg);
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+.alert-history li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #e0e0e0;
+    color: var(--dark-text);
+}
+
+.alert-history li:last-child {
+    border-bottom: none;
+}
+
+.alert-history li.low {
+    color: #cc9900; /* Darker yellow */
+}
+.alert-history li.medium {
+    color: #e66000; /* Darker orange */
+}
+.alert-history li.high {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+
+/* Content Area */
+.content {
+    flex: 1;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* No Patient Selected Message */
+.no-patient-message {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: var(--light-bg);
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    color: var(--light-text);
+}
+.no-patient-message h3 {
+    color: var(--primary-color);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+.no-patient-message p {
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.no-patient-message:not(.active) {
+    display: none;
+}
+
+/* Patient Details View */
+.patient-details-view {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.patient-details-view:not(.active) {
+    display: none;
+}
+
+
+.patient-detail-header {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.patient-detail-header h2 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.patient-detail-header span {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.patient-detail-header #current-patient-bed {
+    color: var(--light-text);
+}
+
+.patient-detail-header #current-patient-status {
+    padding: 6px 12px;
+    border-radius: 5px;
+    color: white;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.status-normal { background-color: var(--success-color); } /* Green */
+.status-warning { background-color: var(--warning-color); } /* Yellow */
+.status-critical { background-color: var(--danger-color); } /* Red */
+
+
+/* Card Base Style */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Patient Summary Card */
+.patient-summary {
+    display: flex;
+    flex-direction: column; /* Ensure it stacks if button is present */
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    background-color: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.summary-label {
+    font-size: 14px;
+    color: var(--light-text);
+    margin-bottom: 5px;
+}
+
+.summary-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark-text);
+}
+
+
+/* Chart Full Dashboard */
+.chart-full-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chart-full-dashboard h3 {
+    margin-bottom: 10px;
+}
+
+.chart-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.chart-card h4 {
+    margin-top: 0;
+    color: var(--dark-text);
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* crucial part for canvas height */
+.chart-card canvas {
+    max-width: 100%;
+    height: 250px; /* Fixed height for consistency */
+    max-height: 250px; /* Ensure it doesn't exceed this even if parent tries to stretch */
+    display: block; /* Make canvas a block-level element for better sizing control */
+}
+
+/* Alert Settings */
+.alert-settings .setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 16px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 10px;
+}
+.alert-settings .setting-item:last-of-type {
+    border-bottom: none;
+    margin-bottom: 20px;
+}
+
+.alert-settings label {
+    color: var(--light-text);
+    flex-basis: 60%; /* Adjust label width */
+}
+
+.alert-settings input[type="number"] {
+    width: 90px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* Action Buttons */
+.action-btn, .action-btn-secondary {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    align-self: flex-start; /* Align button to start in flex column */
+    margin-top: 20px;
+}
+
+.action-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+.action-btn:hover {
+    background-color: #0056b3; /* Darker blue */
+    transform: translateY(-1px);
+}
+
+.action-btn-secondary {
+    background-color: var(--warning-color);
+    color: var(--dark-text);
+}
+.action-btn-secondary:hover {
+    background-color: #e0a800; /* Darker yellow */
+    transform: translateY(-1px);
+}
+
+
+/* Alert Popup */
+.alert-popup {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Prevent scroll on background */
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.alert-popup.show {
+    display: flex;
+    opacity: 1;
+}
+
+.alert-content {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease-out;
+}
+.alert-popup.show .alert-content {
+    transform: translateY(0);
+}
+
+.close-btn {
+    color: var(--light-text);
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--dark-text);
+}
+
+.alert-content h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    border-bottom: none; /* Override card h3 border */
+    padding-bottom: 0;
+}
+
+.alert-content p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.alert-content .acknowledge-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+}
+
+.alert-content .acknowledge-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Specific alert styles (JS will add these classes) */
+.alert-popup.high .alert-content h3 { color: var(--danger-color); }
+.alert-popup.medium .alert-content h3 { color: #e66000; } /* Darker orange */
+.alert-popup.low .alert-content h3 { color: #cc9900; } /* Darker yellow */
+
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .main-container {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+    .content {
+        padding: 15px;
+    }
+    .patient-detail-header h2 {
+        font-size: 24px;
+    }
+    .patient-detail-header span {
+        font-size: 16px;
+    }
+    .card h3 {
+        font-size: 20px;
+    }
+    .summary-grid {
+        grid-template-columns: 1fr; /* Stack summary items on small screens */
+    }
+    .alert-settings .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .alert-settings label {
+        flex-basis: auto;
+    }
+    .alert-settings input[type="number"] {
+        width: 100%;
+        max-width: 120px; /* Prevent it from being too wide */
+        text-align: left;
+    }
+    .action-btn, .action-btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .header h1 {
+        font-size: 22px;
+    }
+    .user-info {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .logout-btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+    .content {
+        gap: 15px;
+    }
+    .patient-list li {
+        font-size: 14px;
+    }
+    .alert-content {
+        padding: 20px;
+    }
+    .alert-content h3 {
+        font-size: 24px;
+    }
+    .alert-content p {
+        font-size: 16px;
+    }
+    .alert-content .acknowledge-btn {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+}
